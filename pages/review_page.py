@@ -1,6 +1,5 @@
 from playwright.sync_api import Page
 
-
 class ReviewPage:
     def __init__(self, page: Page, base_url: str) -> None:
         self.page = page
@@ -26,9 +25,11 @@ class ReviewPage:
         self.password_input.fill(password)
         self.login_button.click()
 
-    def open_product(self) -> None:
-        self.products_link.click()
-        self.view_product.click()
+    def open_product(self):
+        link = self.page.locator("a[href^='/product_details/']").first
+        href = link.get_attribute("href")
+        self.page.goto(f"{self.base_url}{href}")
+        expect(self.review_name).to_be_visible()
 
     def submit_review(self, name: str, email: str, text: str) -> None:
         self.review_name.fill(name)
