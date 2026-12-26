@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.sync_api import Page, expect
 
 class ReviewPage:
     def __init__(self, page: Page, base_url: str) -> None:
@@ -25,7 +25,7 @@ class ReviewPage:
         self.password_input.fill(password)
         self.login_button.click()
 
-    def open_product(self):
+    def open_product(self): 
         link = self.page.locator("a[href^='/product_details/']").first
         href = link.get_attribute("href")
         self.page.goto(f"{self.base_url}{href}")
