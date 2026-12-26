@@ -1,13 +1,21 @@
+import re
+
 import pytest
 from playwright.sync_api import Page
 
 from config import get_base_url
 from data.user_factory import build_user
 
-def get_base_url() -> str:
-    raw = os.getenv("BASE_URL")
-    url = (raw or "https://automationexercise.com").strip()
-    return url.rstrip("/")
+AD_PATTERN = re.compile(
+    r"googlesyndication|doubleclick|googleadservices|adservice\.google"
+)
+
+
+@pytest.fixture
+def page(page: Page):
+    page.route(AD_PATTERN, lambda route: route.abort())
+    yield page
+
 
 @pytest.fixture(scope="session")
 def base_url() -> str:
